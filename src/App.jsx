@@ -1,13 +1,11 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { Toaster } from 'react-hot-toast'
 import Dashboard from './components/Dashboard'
 import Cuadricula from './components/Cuadricula'
 import './App.css'
 
 function App() {
-  const [vistaActual, setVistaActual] = useState('dashboard') // 'dashboard' o 'cuadricula'
-  const [modoOscuro, setModoOscuro] = useState(false)
-  const [tareas, setTareas] = useState([
+  const [tareasIniciales] = useState([
     {
       id: 1,
       nombre: 'realizar login',
@@ -33,6 +31,26 @@ function App() {
       fecha_limite: '2025-12-18'
     },
   ])
+
+  const [tareas, setTareas] = useState(() => {
+    const guardadas = localStorage.getItem('tareas')
+    return guardadas ? JSON.parse(guardadas) : tareasIniciales
+  })
+
+  const [modoOscuro, setModoOscuro] = useState(() => {
+    const guardado = localStorage.getItem('modoOscuro')
+    return guardado ? JSON.parse(guardado) : false
+  })
+
+  const [vistaActual, setVistaActual] = useState(() => {
+    return localStorage.getItem('vistaActual') || 'dashboard' // 'dashboard' o 'cuadricula'
+  })
+
+  useEffect(() => {
+    localStorage.setItem('tareas', JSON.stringify(tareas))
+    localStorage.setItem('modoOscuro', JSON.stringify(modoOscuro))
+    localStorage.setItem('vistaActual', vistaActual)
+  }, [tareas, modoOscuro, vistaActual])
 
   const agregarTarea = (nuevaTarea) => {
     const tarea = {
