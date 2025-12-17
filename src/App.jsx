@@ -92,7 +92,7 @@ function App() {
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-3">
               <div className={`w-10 h-10 flex items-center justify-center ${modoOscuro ? 'bg-slate-300' : 'bg-slate-200'} rounded-full`}>
-                  <img src="/src/assets/perfil.svg" alt="Logo" className="max-w-full max-h-full rounded-full"/>
+                  <img src="/assets/perfil.svg" alt="Logo" className="max-w-full max-h-full rounded-full"/>
               </div>
                             
               <h1 className={`text-2xl font-bold ${modoOscuro ? 'text-white' : 'text-slate-800'}`}>JoseCastellanoM</h1>
