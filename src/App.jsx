@@ -56,7 +56,9 @@ function App() {
     const tarea = {
       id: Date.now(),
       ...nuevaTarea,
-      fecha_creacion: new Date().toISOString().split('T')[0],
+      //anterior |||| fecha_creacion: new Date().toISOString().split('T')[0],
+      // nuevo |||| Obtiene la fecha de hoy local en formato AAAA-MM-DD
+      fecha_creacion: new Date().toLocaleDateString('sv-SE'),
     }
     setTareas([...tareas, tarea])
   }
